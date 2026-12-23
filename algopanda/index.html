@@ -33,9 +33,20 @@ button,.work input,#array,.seg,.seg button,.cell b,.sheet,.lab,.quiz,code{border
 #pair b{font:600 15px monospace}#pair small{display:block;font-size:14px}
 @media(max-width:600px){#cells{margin-inline:8px}.cell{padding:0 1px}.cell b{font-size:11px}#motion button{padding:7px 8px}#compare{font-size:14px}.bound{padding:9px}.coach{padding:12px}.mini i{font-size:12px}#info{min-height:93px}.work{padding:14px}.pointer{font-size:12px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+ 
+#catalog{padding:52px 0}.catalogIntro{display:grid;grid-template-columns:1.8fr 1fr;align-items:center;margin-bottom:44px}.catalogIntro .art{max-width:270px}.catalogIntro h1{font-size:clamp(35px,4.6vw,60px);line-height:1.09}.catalogIntro p{max-width:560px;font-size:18px}.directory{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:23px}
+.tile{position:relative;display:flex;flex-direction:column;justify-content:space-between;text-align:left;aspect-ratio:1;padding:7%;border:2px solid var(--ink);background:var(--paper);font-family:monospace;min-width:0}
+.tile:hover:not(:disabled),.tile:focus-visible{background:var(--tint);color:#142a26;border-color:var(--ink);box-shadow:-6px 6px var(--ink);transform:translate(3px,-3px)}
+.tile em{font:700 clamp(70px,9vw,120px)/.88 'Courier New',monospace;letter-spacing:-.08em;position:relative;z-index:1}.tile em:before{content:'';position:absolute;background:var(--tint);bottom:8%;left:0;height:36%;width:100%;z-index:-1}.night .tile em:before{opacity:.35}.tile strong{font:700 clamp(18px,2vw,27px)/1.15 'Courier New',monospace;letter-spacing:-.04em;display:block}.tile small{display:block;font-size:14px;margin-top:10px;font-weight:400}.tile svg{width:32%;height:35%}.tile .row{align-items:flex-start;flex-wrap:nowrap}.tile i{font:600 13px/1.35 monospace}
+#sample{max-width:740px;margin:48px auto;min-height:65vh}#sample svg{display:block;width:100%;background:var(--shade);border:2px solid;margin:30px auto 18px}#sampleNote{min-height:84px;font-size:19px}#sample h1{font-size:clamp(32px,6vw,52px)}#sample a,#homeLink{text-decoration:underline;text-underline-offset:4px;font-weight:650}
+#homeLink{font:600 15px monospace}body:not(.inLesson) .navlinks{display:none}
+[hidden]{display:none!important}
+@media(max-width:750px){.directory{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.tile strong{font-size:clamp(15px,4vw,21px)}.tile em{font-size:clamp(44px,13vw,78px)}.tile small{font-size:12px;margin-top:4px}.tile i{font-size:11px}.tile{padding:8%}.catalogIntro{display:block;position:relative;margin-bottom:24px}.catalogIntro .art{float:right;width:100px;margin:0 0 6px 8px}.catalogIntro p{font-size:16px}.catalogIntro h1{font-size:clamp(26px,6.9vw,40px);margin:12px 0}#catalog{padding:28px 0}.catalogIntro .label{font-size:11px}#homeLink{display:none}.catalogIntro .art{shape-outside:margin-box}.directory .tile{min-height:145px}#catalog h2{font-size:22px}#sample{margin:24px auto}.tile .row{gap:3px}}
 </style>
-<header><nav><a class="brand" href="#">[ AlgoPanda ]</a><div class="navlinks"><a href="#lab" data-t="Playground|互动演示"></a><a href="#proof" data-t="Deep dive|原理详解"></a><a href="#problems" data-t="Practice|关联练习"></a><a href="#test" data-t="Challenge|独立挑战"></a></div><div class="group"><button id="theme" aria-label="Toggle dark mode">☾</button><button id="lang">中文</button></div></nav></header>
-<main><div class="hero"><div><div class="label" data-t="Data structures &amp; algorithms   /   Part 01|数据结构与算法   /   第一章"></div><h1 data-t="Binary search|二分查找"></h1><p data-t="When left equals right, is there one number left to check, or none? The answer depends on what your boundaries mean.|当 left 等于 right，区间里还剩一个数，还是已经空了？答案取决于你如何定义边界。"></p><a id="watch" href="#lab" data-t="Watch the search|观看动画"></a></div><div class="art" role="img" aria-label="Panda"></div></div>
+<header><nav><a class="brand" href="#courses">[ AlgoPanda ]</a><a id="homeLink" href="#courses" data-t="Course index|课程目录"></a><div class="navlinks"><a href="#lab" data-t="Playground|互动演示"></a><a href="#proof" data-t="Deep dive|原理详解"></a><a href="#problems" data-t="Practice|关联练习"></a><a href="#test" data-t="Challenge|独立挑战"></a></div><div class="group"><button id="theme" aria-label="Toggle dark mode">☾</button><button id="lang">中文</button></div></nav></header>
+<main><div id="catalog"><div class="catalogIntro"><div class="art" role="img" aria-label="Panda" style="grid-column:2;grid-row:1"></div><div><div class="label" data-t="AlgoPanda / Visual lessons|AlgoPanda / 可视化课程"></div><h1 data-t="Data structures &amp; algorithms|数据结构与算法"></h1><p data-t="Watch an algorithm move, pause at a decision and figure out why the next step works.|让算法动起来。在关键步骤暂停，想一想，为什么下一步可以这样做？"></p></div></div><h2 data-t="Course contents|课程目录"></h2><div id="tiles" class="directory"></div></div>
+<div id="sample" hidden><a href="#courses" data-t="All lessons|全部课程"></a><h1 id="sampleTitle"></h1><p id="prompt"></p><div id="figure"></div><p id="sampleNote" aria-live="polite"></p><div class="row"><button id="backFrame" data-t="Back|上一步"></button><button id="runFrame" class="go"></button><button id="nextFrame" data-t="Step|下一步"></button></div></div>
+<div id="chapter" hidden><a class="small" href="#courses" data-t="All lessons|全部课程"></a><div class="hero"><div><div class="label" data-t="Data structures &amp; algorithms   /   A|数据结构与算法   /   A"></div><h1 data-t="Binary search|二分查找"></h1><p data-t="When left equals right, is there one number left to check, or none? The answer depends on what your boundaries mean.|当 left 等于 right，区间里还剩一个数，还是已经空了？答案取决于你如何定义边界。"></p><a id="watch" href="#lab" data-t="Watch the search|观看动画"></a></div><div class="art" role="img" aria-label="Panda"></div></div>
 <div class="contents" id="contents"><a href="#lab" data-t="01  Playground|01  互动演示"></a><a href="#proof" data-t="02  Loop invariants|02  循环不变量"></a><a href="#problems" data-t="03  Practice set|03  关联练习"></a><a href="#test" data-t="04  Challenge|04  独立挑战"></a></div><section id="lab" class="lab">
 <div class="row top"><h2 data-t="Search playground|二分查找演示"></h2><div class="seg"><button id="closed">[L, R]</button><button id="half">[L, R)</button></div></div>
 <div class="grid"><div class="work">
@@ -50,7 +61,7 @@ button,.work input,#array,.seg,.seg button,.cell b,.sheet,.lab,.quiz,code{border
 <div class="coach"><div class="group"><b data-t="Panda asks|熊猫提问"></b></div><p id="ask"></p><div id="opts" class="group"></div><p id="answer" aria-live="polite"></p>
 <details id="lens"><summary data-t="Animate both intervals side by side|并排播放两种区间"></summary>
 <div id="pair"></div><p id="pairText"></p><button id="replay" data-t="Replay comparison|重播对比"></button></details></div></section>
-<div class="chapter" id="lesson"></div></main><footer>AlgoPanda · <span data-t="DSA learning lab|数据结构与算法学习室"></span></footer>
+<div class="chapter" id="lesson"></div></div></main><footer>AlgoPanda · <span data-t="DSA learning lab|数据结构与算法学习室"></span></footer>
 <script>const $=id=>document.getElementById(id)
 let zh=false, half=false,cpp=false,A=[1,3,5,7,9,11,13,15],x=13,k=0,steps=[]
 const T=(a,b)=>zh?b:a
@@ -200,5 +211,79 @@ function replay(){stop();clearInterval(loop);frame=0;pair();loop=setInterval(()=
 $('lens').ontoggle=()=>{if($('lens').open)replay();else clearInterval(loop)}
 $('replay').onclick=replay
 $('lang').addEventListener('click',pair)
-trace();lesson()
-</script></html>
+const units=[
+ ['Binary search','二分查找','#a1eccb','M3 28H90 M18 15V41 M72 15V41 M45 10V47 M35 38L45 48L55 38'],
+ ['Two pointers','双指针','#b7d8ff','M2 28H37L25 16 M37 28L25 40 M90 28H55L67 16 M55 28L67 40'],
+ ['Sliding window','滑动窗口','#ffde91','M3 15H90V41H3Z M26 7H65V50H26Z'],
+ ['Linked lists','链表','#efc5ff','M2 19H20V37H2Z M36 19H54V37H36Z M70 19H88V37H70Z M20 28H36 M54 28H70'],
+ ['Breadth-first search','广度优先搜索','#ffc6ad','M45 10L14 33 M45 10L77 33 M14 33L3 51 M14 33L28 51 M77 33L63 51 M77 33L89 51'],
+ ['Dynamic programming','动态规划','#bfe9e8','M3 52H21V37H41V24H61V10H88']
+]
+let u=0,f=0,clock=null
+function tiles(){
+ $('tiles').innerHTML=units.map(([en,cn,col,path],i)=>'<a class="tile" style="--tint:'+col+'" href="#'+(i?'demo-'+i:'binary')+'"><div class="row"><em>'+String.fromCharCode(65+i)+'</em><svg viewBox="0 0 92 58" aria-hidden="true"><path d="'+path+'" fill="none" stroke="currentColor" stroke-width="3.5"/></svg></div><div><strong>'+T(en,cn)+'</strong><small>'+(i?T('Visual demo','互动演示'):T('Full chapter','完整章节'))+'</small></div></a>').join('')
+}
+const qs=[
+ [],
+ ['Which two values add up to 10?','哪两个数相加等于 10？',[[0,4],[0,3],[1,3],[2,3]],['1 + 11 = 12. Even the smallest partner is too large for 11. Move R left.','1 + 6 = 7. Even the largest remaining partner is too small for 1. Move L right.','2 + 6 = 8. Discard 2 for the same reason.','4 + 6 = 10. The pointers meet the target without testing every pair.'],['1 + 11 = 12。即使配最小的数也太大，排除 11。','1 + 6 = 7。即使配剩下最大的数也太小，排除 1。','2 + 6 = 8。同理排除 2。','4 + 6 = 10。无需枚举所有组合。']],
+ ['Which three consecutive numbers have the largest sum?','连续三个数的和最大是多少？',[0,1,2,3],['2 + 1 + 5 = 8. Start with three values.','8 − 2 + 1 = 7. Only the ends changed.','7 − 1 + 3 = 9. Keep the two shared values.','9 − 5 + 2 = 6. The best window was [5, 1, 3], with sum 9.'],['2 + 1 + 5 = 8。从前三个数开始。','8 − 2 + 1 = 7。只有两端发生变化。','7 − 1 + 3 = 9。保留中间两个数。','9 − 5 + 2 = 6。最大和为 9，对应 [5, 1, 3]。']],
+ ['How can we reverse a list without losing the next node?','如何在反转链表时保留下一个节点？',[0,1,2,3,4],['Follow the links from A to D. Before changing A, save B.','A points to null. B was saved, so we can continue. Save C next.','B now points back to A. C is still reachable. Save D.','C points to B. D is the final node to process.','D points to C. Follow D, C, B, A to read the reversed list.'],['从 A 到 D。修改 A 前先保存 B。','A 指向空，已保存 B，所以可以继续。接下来保存 C。','B 指回 A。仍能访问 C。保存 D。','C 指向 B，只剩下 D。','D 指向 C。反向遍历 D、C、B、A。']],
+ ['Why does a queue visit the closest nodes first?','为什么队列能优先访问最近的节点？',[0,1,2,3,4,5,6,7],['Start with A in the queue.','Visit A. Add B and C at the back.','Visit B. Its children join behind C.','Visit C. All depth-one nodes have now been visited.','Visit D. Its distance from A is two edges.','Visit E. F and G wait their turn.','Visit F. Only G remains.','Visit G. The queue is empty.'],['队列从 A 开始。','访问 A，把 B 和 C 加到队尾。','访问 B，它的子节点排在 C 后面。','访问 C，第一层已经全部访问。','访问 D，距离 A 两条边。','访问 E，F 和 G 仍在等待。','访问 F，只剩 G。','访问 G，队列为空。']],
+ ['Pick nonadjacent values to maximise the total. What is the best total so far?','选取不相邻的数使总和最大。每一步的最优值是多少？',[0,1,2,3,4],['First value 2. Take it for a total of 2.','Choose the larger of 2 and 7. Best = 7.','Skip 9 for 7 or take 9 with 2. Best = 11.','Skip 3 for 11 or take 3 with 7. Best = 11.','Skip 1 for 11 or take 1 with 11. Best = 12 from 2 + 9 + 1.'],['第一个数为 2，选它得到 2。','在 2 和 7 中选较大值，得到 7。','跳过 9 得 7，或选 9 加 2 得 11。','跳过 3 得 11，或选 3 加 7 得 10。','跳过 1 得 11，或选 1 加 11 得 12。最优组合是 2、9、1。']]
+]
+function paint(){
+ let d=qs[u],last=f===d[2].length-1
+ $('sampleTitle').textContent=String.fromCharCode(65+u)+' / '+units[u][+zh]
+ $('prompt').textContent=d[+zh];$('sampleNote').textContent=d[3+Number(zh)][f]
+ $('backFrame').disabled=!f;$('nextFrame').disabled=last
+ $('runFrame').textContent=clock?T('Pause','暂停'):last?T('Replay','重播'):T('Play','播放')
+ const label=(x,y,t)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" font-size="21" font-family="monospace" fill="currentColor">'+t+'</text>'
+ const line=(x,y,a,b)=>'<path d="M'+x+' '+y+' L'+a+' '+b+'" stroke="currentColor" stroke-width="2.5"/>'
+ const node=(x,y,t,on)=>'<rect x="'+(x-24)+'" y="'+(y-24)+'" width="48" height="48" fill="'+(on?units[u][2]:'var(--paper)')+'" stroke="currentColor" stroke-width="2"/><g style="color:'+(on?'#142a26':'var(--ink)')+'">'+label(x,y+7,t)+'</g>'
+ let s=''
+ if(u===4){
+ let pts=[[270,34],[145,100],[395,100],[78,170],[210,170],[330,170],[460,170]]
+ pts.forEach(([a,b],i)=>{if(i)s+=line(...pts[Math.floor((i-1)/2)],a,b)})
+ pts.forEach(([a,b],i)=>s+=node(a,b,'ABCDEFG'[i],i<f))
+ s+=label(270,232,T('Queue','队列')+'  [ '+ 'ABCDEFG'.slice(f,Math.min(7,2*f+1)).split('').join(' ')+' ]')
+ }else if(u===3){
+ for(let j=0;j<4;j++){
+ let a=90+120*j;s+=node(a,120,'ABCD'[j],j<f)
+ if(j===f)s+=label(a,73,'cur')
+ if(j===f+1)s+=label(a,73,'save')
+ if(j===f-1)s+=label(a,178,'prev')
+ if(j<3&&j!==f-1){let b=j<f?a+30:a+90,dir=j<f?-1:1;s+=line(a+27,120,a+93,120)+line(b,120,b-dir*10,110)+line(b,120,b-dir*10,130)}
+ }
+ }else{
+ let vals=u===1?[1,2,4,6,11]:u===2?[2,1,5,1,3,2]:[2,7,9,3,1],w=460/vals.length
+ vals.forEach((v,j)=>{let a=40+w*(j+.5),on=u===1?d[2][f].includes(j):u===2?j>=f&&j<f+3:j===f
+ s+=node(a,117,v,on)
+ if(u===1&&on)s+=label(a,70,j===d[2][f][0]?'L':'R')
+ if(u===5&&j<=f)s+=label(a,188,[2,7,11,11,12][j])})
+ if(u===2)s+='<rect x="'+(40+f*w)+'" y="77" width="'+(3*w)+'" height="80" fill="none" stroke="currentColor" stroke-width="2"/>'
+ if(u===5)s+=label(270,62,'best[i] = max(best[i−1], a[i]+best[i−2])')
+ }
+ $('figure').innerHTML='<svg viewBox="0 0 540 250" role="img" aria-label="'+units[u][+zh]+'">'+s+'</svg>'
+}
+function halt(){clearInterval(clock);clock=null}
+$('runFrame').onclick=()=>{if(clock)halt();else{if(f===qs[u][2].length-1)f=0;clock=setInterval(()=>{f++;if(f===qs[u][2].length-1)halt();paint()},2700)}paint()}
+$('backFrame').onclick=()=>{halt();f--;paint()}
+$('nextFrame').onclick=()=>{halt();f++;paint()}
+function route(){
+ halt();stop();clearInterval(loop);$('lens').open=false
+ let hash=location.hash.slice(1)
+ u=/^demo-[1-5]$/.test(hash)?+hash.slice(-1):0
+ let home=!hash||hash==='courses'
+ $('catalog').hidden=!home;$('sample').hidden=!u;$('chapter').hidden=home||!!u
+ document.body.classList.toggle('inLesson',!home&&!u)
+ document.title='AlgoPanda · '+(home?T('Course contents','课程目录'):units[u][+zh])
+ tiles()
+ if(u){f=0;paint()}
+ if(home||u||hash==='binary')scrollTo({top:0,behavior:'instant'})
+ else if($(hash))$(hash).scrollIntoView()
+}
+$('watch').onclick=e=>{e.preventDefault();$('lab').scrollIntoView();stop();k=0;play()}
+window.addEventListener('hashchange',route)
+$('lang').addEventListener('click',()=>{tiles();if(u)paint()})
+
+trace();lesson();route()</script></html>
