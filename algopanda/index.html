@@ -42,12 +42,14 @@ button,.work input,#array,.seg,.seg button,.cell b,.sheet,.lab,.quiz,code{border
 #homeLink{font:600 15px monospace}body:not(.inLesson) .navlinks{display:none}
 [hidden]{display:none!important}
 @media(max-width:750px){.directory{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.tile strong{font-size:clamp(15px,4vw,21px)}.tile em{font-size:clamp(44px,13vw,78px)}.tile small{font-size:12px;margin-top:4px}.tile i{font-size:11px}.tile{padding:8%}.catalogIntro{display:block;position:relative;margin-bottom:24px}.catalogIntro .art{float:right;width:100px;margin:0 0 6px 8px}.catalogIntro p{font-size:16px}.catalogIntro h1{font-size:clamp(26px,6.9vw,40px);margin:12px 0}#catalog{padding:28px 0}.catalogIntro .label{font-size:11px}#homeLink{display:none}.catalogIntro .art{shape-outside:margin-box}.directory .tile{min-height:145px}#catalog h2{font-size:22px}#sample{margin:24px auto}.tile .row{gap:3px}}
+.casebox{border-block:2px solid var(--ink);padding:20px 0;margin:24px 0 32px}.casebox a,.problem a{font:600 15px monospace;text-decoration:underline;text-underline-offset:4px}.casebox h2{margin-top:18px}.casebox p,#reading p{font-size:17px}.io{display:grid;grid-template-columns:auto 1fr;gap:9px 20px;padding:15px;background:var(--shade);font:16px/1.5 monospace;overflow-wrap:anywhere}.casebox p:last-child{margin-bottom:0}.concept,.warning{background:var(--shade);padding:21px 24px;border-left:5px solid #26ac82;margin:36px 0}.warning{border-color:#deb040}.warning p{margin:3px 0}.concept p{margin-bottom:0}.concept summary{color:#10765c}.night .concept summary{color:#99e7cc}#sample svg{margin:8px 0 0}#sampleNote{margin:10px 0;min-height:65px}#sample h1{margin:16px 0}#reading h2{margin-top:36px}#reading .editor{padding:16px}#jumps{display:flex;flex-wrap:wrap;gap:6px}#jumps button{color:white;background:none;border:1px solid #84a8a2;padding:5px 11px}#jumps button[aria-pressed=true]{background:#baf5dc;color:#14251e}#traceLine{display:block;overflow-wrap:anywhere;padding:10px;margin:0 0 12px;background:#172e32;color:#b9f4db}#figure{scroll-margin-top:110px}#binaryCase{max-width:815px;margin:auto}#sample .casebox h2{font-size:24px}.tile small{font-family:monospace}#prompt{font-size:19px;font-weight:600}#frameInfo{font:600 14px monospace}#sample .row{gap:10px}
+@media(max-width:500px){.casebox .label{letter-spacing:0;font-size:12px}.casebox a{font-size:13px}.io{padding:12px;gap:8px;font-size:14px}.casebox p,#reading p{font-size:16px}.tile small{font-size:12px}#jumps button{padding:6px 8px}.concept,.warning{padding:15px}.editor pre{font-size:13px}}
 </style>
 <header><nav><a class="brand" href="#courses">[ AlgoPanda ]</a><a id="homeLink" href="#courses" data-t="Course index|课程目录"></a><div class="navlinks"><a href="#lab" data-t="Playground|互动演示"></a><a href="#proof" data-t="Deep dive|原理详解"></a><a href="#problems" data-t="Practice|关联练习"></a><a href="#test" data-t="Challenge|独立挑战"></a></div><div class="group"><button id="theme" aria-label="Toggle dark mode">☾</button><button id="lang">中文</button></div></nav></header>
 <main><div id="catalog"><div class="catalogIntro"><div class="art" role="img" aria-label="Panda" style="grid-column:2;grid-row:1"></div><div><div class="label" data-t="AlgoPanda / Visual lessons|AlgoPanda / 可视化课程"></div><h1 data-t="Data structures &amp; algorithms|数据结构与算法"></h1><p data-t="Watch an algorithm move, pause at a decision and figure out why the next step works.|让算法动起来。在关键步骤暂停，想一想，为什么下一步可以这样做？"></p></div></div><h2 data-t="Course contents|课程目录"></h2><div id="tiles" class="directory"></div></div>
-<div id="sample" hidden><a href="#courses" data-t="All lessons|全部课程"></a><h1 id="sampleTitle"></h1><p id="prompt"></p><div id="figure"></div><p id="sampleNote" aria-live="polite"></p><div class="row"><button id="backFrame" data-t="Back|上一步"></button><button id="runFrame" class="go"></button><button id="nextFrame" data-t="Step|下一步"></button></div></div>
+<div id="sample" hidden><a href="#courses" data-t="All lessons|全部课程"></a><h1 id="sampleTitle"></h1><div id="case"></div><p id="prompt"></p><span id="frameInfo"></span><div id="figure"></div><code id="traceLine"></code><p id="sampleNote" aria-live="polite"></p><div class="row"><button id="backFrame" data-t="Back|上一步"></button><button id="runFrame" class="go"></button><button id="nextFrame" data-t="Step|下一步"></button></div><div id="reading"></div></div>
 <div id="chapter" hidden><a class="small" href="#courses" data-t="All lessons|全部课程"></a><div class="hero"><div><div class="label" data-t="Data structures &amp; algorithms   /   A|数据结构与算法   /   A"></div><h1 data-t="Binary search|二分查找"></h1><p data-t="When left equals right, is there one number left to check, or none? The answer depends on what your boundaries mean.|当 left 等于 right，区间里还剩一个数，还是已经空了？答案取决于你如何定义边界。"></p><a id="watch" href="#lab" data-t="Watch the search|观看动画"></a></div><div class="art" role="img" aria-label="Panda"></div></div>
-<div class="contents" id="contents"><a href="#lab" data-t="01  Playground|01  互动演示"></a><a href="#proof" data-t="02  Loop invariants|02  循环不变量"></a><a href="#problems" data-t="03  Practice set|03  关联练习"></a><a href="#test" data-t="04  Challenge|04  独立挑战"></a></div><section id="lab" class="lab">
+<div class="contents" id="contents"><a href="#lab" data-t="01  Playground|01  互动演示"></a><a href="#proof" data-t="02  Loop invariants|02  循环不变量"></a><a href="#problems" data-t="03  Practice set|03  关联练习"></a><a href="#test" data-t="04  Challenge|04  独立挑战"></a></div><div id="binaryCase"></div><section id="lab" class="lab">
 <div class="row top"><h2 data-t="Search playground|二分查找演示"></h2><div class="seg"><button id="closed">[L, R]</button><button id="half">[L, R)</button></div></div>
 <div class="grid"><div class="work">
 <div class="row"><label><span data-t="Target|目标值"></span> <input id="target" type="number" value="13"></label><details><summary data-t="Edit array|编辑数组"></summary><input id="array" aria-label="Sorted array" value="1, 3, 5, 7, 9, 11, 13, 15"><button id="apply" data-t="Apply|应用"></button></details></div>
@@ -221,17 +223,18 @@ const units=[
 ]
 let u=0,f=0,clock=null
 function tiles(){
- $('tiles').innerHTML=units.map(([en,cn,col,path],i)=>'<a class="tile" style="--tint:'+col+'" href="#'+(i?'demo-'+i:'binary')+'"><div class="row"><em>'+String.fromCharCode(65+i)+'</em><svg viewBox="0 0 92 58" aria-hidden="true"><path d="'+path+'" fill="none" stroke="currentColor" stroke-width="3.5"/></svg></div><div><strong>'+T(en,cn)+'</strong><small>'+(i?T('Visual demo','互动演示'):T('Full chapter','完整章节'))+'</small></div></a>').join('')
+ $('tiles').innerHTML=units.map(([en,cn,col,path],i)=>'<a class="tile" style="--tint:'+col+'" href="#'+(i?'demo-'+i:'binary')+'"><div class="row"><em>'+String.fromCharCode(65+i)+'</em><svg viewBox="0 0 92 58" aria-hidden="true"><path d="'+path+'" fill="none" stroke="currentColor" stroke-width="3.5"/></svg></div><div><strong>'+T(en,cn)+'</strong><small>'+('LeetCode '+guide[i][0])+'</small></div></a>').join('')
 }
 const qs=[
  [],
  ['Which two values add up to 10?','哪两个数相加等于 10？',[[0,4],[0,3],[1,3],[2,3]],['1 + 11 = 12. Even the smallest partner is too large for 11. Move R left.','1 + 6 = 7. Even the largest remaining partner is too small for 1. Move L right.','2 + 6 = 8. Discard 2 for the same reason.','4 + 6 = 10. The pointers meet the target without testing every pair.'],['1 + 11 = 12。即使配最小的数也太大，排除 11。','1 + 6 = 7。即使配剩下最大的数也太小，排除 1。','2 + 6 = 8。同理排除 2。','4 + 6 = 10。无需枚举所有组合。']],
- ['Which three consecutive numbers have the largest sum?','连续三个数的和最大是多少？',[0,1,2,3],['2 + 1 + 5 = 8. Start with three values.','8 − 2 + 1 = 7. Only the ends changed.','7 − 1 + 3 = 9. Keep the two shared values.','9 − 5 + 2 = 6. The best window was [5, 1, 3], with sum 9.'],['2 + 1 + 5 = 8。从前三个数开始。','8 − 2 + 1 = 7。只有两端发生变化。','7 − 1 + 3 = 9。保留中间两个数。','9 − 5 + 2 = 6。最大和为 9，对应 [5, 1, 3]。']],
+ ['Which window of three gives the highest average?','哪个长度为 3 的窗口平均数最大？',[0,1,2,3],['2 + 1 + 5 = 8. Start with three values.','8 − 2 + 1 = 7. Only the ends changed.','7 − 1 + 3 = 9. Keep the two shared values.','9 − 5 + 2 = 6. The best window was [5, 1, 3], with sum 9.'],['2 + 1 + 5 = 8。从前三个数开始。','8 − 2 + 1 = 7。只有两端发生变化。','7 − 1 + 3 = 9。保留中间两个数。','9 − 5 + 2 = 6。最大和为 9，对应 [5, 1, 3]。']],
  ['How can we reverse a list without losing the next node?','如何在反转链表时保留下一个节点？',[0,1,2,3,4],['Follow the links from A to D. Before changing A, save B.','A points to null. B was saved, so we can continue. Save C next.','B now points back to A. C is still reachable. Save D.','C points to B. D is the final node to process.','D points to C. Follow D, C, B, A to read the reversed list.'],['从 A 到 D。修改 A 前先保存 B。','A 指向空，已保存 B，所以可以继续。接下来保存 C。','B 指回 A。仍能访问 C。保存 D。','C 指向 B，只剩下 D。','D 指向 C。反向遍历 D、C、B、A。']],
  ['Why does a queue visit the closest nodes first?','为什么队列能优先访问最近的节点？',[0,1,2,3,4,5,6,7],['Start with A in the queue.','Visit A. Add B and C at the back.','Visit B. Its children join behind C.','Visit C. All depth-one nodes have now been visited.','Visit D. Its distance from A is two edges.','Visit E. F and G wait their turn.','Visit F. Only G remains.','Visit G. The queue is empty.'],['队列从 A 开始。','访问 A，把 B 和 C 加到队尾。','访问 B，它的子节点排在 C 后面。','访问 C，第一层已经全部访问。','访问 D，距离 A 两条边。','访问 E，F 和 G 仍在等待。','访问 F，只剩 G。','访问 G，队列为空。']],
  ['Pick nonadjacent values to maximise the total. What is the best total so far?','选取不相邻的数使总和最大。每一步的最优值是多少？',[0,1,2,3,4],['First value 2. Take it for a total of 2.','Choose the larger of 2 and 7. Best = 7.','Skip 9 for 7 or take 9 with 2. Best = 11.','Skip 3 for 11 or take 3 with 7. Best = 11.','Skip 1 for 11 or take 1 with 11. Best = 12 from 2 + 9 + 1.'],['第一个数为 2，选它得到 2。','在 2 和 7 中选较大值，得到 7。','跳过 9 得 7，或选 9 加 2 得 11。','跳过 3 得 11，或选 3 加 7 得 10。','跳过 1 得 11，或选 1 加 11 得 12。最优组合是 2、9、1。']]
 ]
 function paint(){
+ syncGuide()
  let d=qs[u],last=f===d[2].length-1
  $('sampleTitle').textContent=String.fromCharCode(65+u)+' / '+units[u][+zh]
  $('prompt').textContent=d[+zh];$('sampleNote').textContent=d[3+Number(zh)][f]
@@ -250,8 +253,9 @@ function paint(){
  for(let j=0;j<4;j++){
  let a=90+120*j;s+=node(a,120,'ABCD'[j],j<f)
  if(j===f)s+=label(a,73,'cur')
- if(j===f+1)s+=label(a,73,'save')
+ if(j===f+1)s+=label(a,73,'nxt')
  if(j===f-1)s+=label(a,178,'prev')
+ if(j===0&&f>0)s+=label(34,126,'∅')+line(62,120,46,120)+line(46,120,52,114)+line(46,120,52,126)
  if(j<3&&j!==f-1){let b=j<f?a+30:a+90,dir=j<f?-1:1;s+=line(a+27,120,a+93,120)+line(b,120,b-dir*10,110)+line(b,120,b-dir*10,130)}
  }
  }else{
@@ -261,7 +265,7 @@ function paint(){
  if(u===1&&on)s+=label(a,70,j===d[2][f][0]?'L':'R')
  if(u===5&&j<=f)s+=label(a,188,[2,7,11,11,12][j])})
  if(u===2)s+='<rect x="'+(40+f*w)+'" y="77" width="'+(3*w)+'" height="80" fill="none" stroke="currentColor" stroke-width="2"/>'
- if(u===5)s+=label(270,62,'best[i] = max(best[i−1], a[i]+best[i−2])')
+ if(u===5)s+=label(270,62,'best[i] = max(skip, take)')
  }
  $('figure').innerHTML='<svg viewBox="0 0 540 250" role="img" aria-label="'+units[u][+zh]+'">'+s+'</svg>'
 }
@@ -278,12 +282,169 @@ function route(){
  document.body.classList.toggle('inLesson',!home&&!u)
  document.title='AlgoPanda · '+(home?T('Course contents','课程目录'):units[u][+zh])
  tiles()
- if(u){f=0;paint()}
+ f=0;studyPage();if(u)paint()
  if(home||u||hash==='binary')scrollTo({top:0,behavior:'instant'})
  else if($(hash))$(hash).scrollIntoView()
 }
 $('watch').onclick=e=>{e.preventDefault();$('lab').scrollIntoView();stop();k=0;play()}
 window.addEventListener('hashchange',route)
-$('lang').addEventListener('click',()=>{tiles();if(u)paint()})
+$('lang').addEventListener('click',()=>{tiles();studyPage();if(u)paint()})
+
+const guide=[
+[704,'binary-search','Binary Search','二分查找','Easy','简单',
+'Given a sorted array of distinct integers, find the target in logarithmic time. Return its zero-based index, or −1 when it is absent.',
+'在严格递增的整数数组中，以对数时间查找目标值。返回从 0 开始的下标；如果不存在则返回 −1。',
+'[1, 3, 5, 7, 9, 11, 13, 15]   x = 13','6',
+'The first midpoint in a closed interval is index 3. Its value is 7, so indices 0 through 3 can all be ruled out. Watch the green bar move right.',
+'闭区间的第一个中点下标为 3，值为 7。可以排除下标 0 到 3。观察绿色横条向右收缩。',
+'When only one index remains, should you check it?','只剩一个下标时，还要检查吗？',
+'Yes. A closed interval of length one has L = R. In a half-open interval, one candidate means R = L + 1.','需要。闭区间只剩一个候选时 L = R；半开区间只剩一个候选时 R = L + 1。'],
+[167,'two-sum-ii-input-array-is-sorted','Two Sum II','两数之和 II','Medium','中等',
+'Pick two different positions in a sorted array whose values add up to the target. There is exactly one solution. Return both positions counting from 1, using constant extra space.',
+'在有序数组中找到两个不同位置，使对应的数之和等于目标。答案唯一。返回从 1 开始的两个位置，额外空间为常数。',
+'[1, 2, 4, 6, 11]   target = 10','[3, 4]',
+'The matching values are 4 and 6. The requested positions are 3 and 4 because the problem counts from 1.',
+'匹配的数值是 4 和 6。题目从 1 开始计数，所以返回位置 3 和 4。',
+'Why can we rule out 11 after testing just one pair?','为什么只检查一对就能排除 11？',
+'Its smallest possible partner is 1. Even 1 + 11 exceeds 10. Every other partner makes the sum at least as large.',
+'它能选的最小搭档是 1。连 1 + 11 都大于 10，换任何其他搭档也不会更小。',
+'Sorted order is the proof','有序性就是依据',
+'Imagine fixing the right pointer and sliding the left pointer towards it. The sum can only rise or stay level. If the current sum is already too large, moving left inward cannot help. Drop the right endpoint instead. Reverse that argument when the sum is too small.',
+'固定右端，让左端向右移动，和只能增大或不变。当前和已经太大时，左端右移无法解决问题，因此要排除右端。和太小时反过来推理。',
+'Try [4, 1, 5] with target 6. Dropping 5 because 4 + 5 is too large loses 1 + 5. The rule needs a sorted array.',
+'在 [4, 1, 5] 中找和为 6 的一对。因为 4 + 5 太大而排除 5，就错过了 1 + 5。这个方法依赖有序性。',
+'O(n)','O(1)',
+`def two_sum(a, target):
+    left, right = 0, len(a) - 1
+    while left < right:
+        total = a[left] + a[right]
+        if total == target:
+            return [left + 1, right + 1]
+        if total < target:
+            left += 1
+        else:
+            right -= 1`,
+[8,7,7,5],[[15,'3sum','Fix one value, then use two pointers.','固定一个数，再用双指针。'],[977,'squares-of-a-sorted-array','Which endpoint has the larger magnitude?','哪个端点的绝对值更大？']]],
+[643,'maximum-average-subarray-i','Maximum Average Subarray I','子数组最大平均数 I','Easy','简单',
+'Find the greatest average among all contiguous groups of exactly k numbers. The group may contain negative values.',
+'在所有长度恰好为 k 的连续子数组中找出最大的平均数。数组中可以有负数。',
+'[2, 1, 5, 1, 3, 2]   k = 3','3.0',
+'The best window is [5, 1, 3]. Its sum is 9. Divide by 3 to get the answer. The last window need not be the best.',
+'最佳窗口为 [5, 1, 3]，总和是 9。除以 3 得到答案。最后一个窗口不一定最优。',
+'Why can we compare sums before dividing?','为什么可以先比较总和，再做除法？',
+'Every window has the same positive length. Dividing all sums by that length preserves their order.','窗口的长度是相同的正数，除以这个长度不改变大小关系。',
+'Reuse the overlap','复用重叠部分',
+'Moving from [2, 1, 5] to [1, 5, 1] keeps the middle 1 and 5. Subtract the departing 2 and add the incoming 1. The running sum represents exactly the last k elements. A second variable remembers the largest sum so far.',
+'从 [2, 1, 5] 移到 [1, 5, 1] 时，保留 1 和 5。减去离开的 2，加上进入的 1。当前和始终表示最近 k 项的和，另一个变量记录历史最大值。',
+'If every value is negative, starting best at zero invents an impossible result. Start with the first real window.',
+'如果所有值都是负数，把最大值初始化为 0 就会得到不存在的结果。应该使用第一个窗口的实际和。',
+'O(n)','O(1)',
+`def max_average(a, k):
+    total = sum(a[j] for j in range(k))
+    best = total
+    for i in range(k, len(a)):
+        total += a[i] - a[i - k]
+        best = max(best, total)
+    return best / k`,
+[3,5,6,7],[[1456,'maximum-number-of-vowels-in-a-substring-of-given-length','Slide a vowel count instead of a sum.','维护元音个数。'],[209,'minimum-size-subarray-sum','What if the length may change?','如果窗口长度可变呢？']]],
+[206,'reverse-linked-list','Reverse Linked List','反转链表','Easy','简单',
+'Given the head of a singly linked list, reverse its links in place. Return the new head. The letters below stand for nodes.',
+'给定单链表头节点，原地反转所有指针，返回新的头节点。图中的字母代表节点。',
+'A → B → C → D → null','D → C → B → A → null',
+'D becomes the head. The values stay in their nodes. Only the direction of the links changes.',
+'D 成为新头节点。每个节点的值保持不变，改变的是指针方向。',
+'What would you lose by setting A.next to null immediately?','如果立刻把 A.next 设为空，会丢失什么？',
+'Without a saved reference to B, you lose the path to the entire unprocessed suffix. Save B before rewiring A.',
+'如果没有先保存 B，就失去了通向整个未处理部分的路径。先记住 B，再改变 A 的指针。',
+'Keep two chains in view','始终看清两条链',
+'At the start of each round, prev heads the reversed prefix and cur heads the untouched suffix. Save cur.next as nxt. Point cur back to prev, then advance both references. The nodes stay in place in the diagram so you can follow the arrows.',
+'每一轮开始时，prev 指向已反转部分的头，cur 指向尚未处理部分的头。将 cur.next 暂存为 nxt。让 cur 指回 prev，再推进两个引用。图中节点位置不变，便于观察箭头。',
+'After cur.next = prev, reading cur.next leads backwards. Move forward using nxt. When cur reaches null, return prev.',
+'执行 cur.next = prev 之后，再读取 cur.next 就会走回头路。使用 nxt 前进。cur 为空时返回 prev。',
+'O(n)','O(1)',
+`def reverse(head):
+    prev, cur = None, head
+    while cur:
+        nxt = cur.next
+        cur.next = prev
+        prev, cur = cur, nxt
+    return prev`,
+[4,5,5,5,7],[[92,'reverse-linked-list-ii','Which two ends must reconnect?','要重新连接哪两个端点？'],[25,'reverse-nodes-in-k-group','Preserve the next group before reversing.','先保留下组的入口。']]],
+[102,'binary-tree-level-order-traversal','Binary Tree Level Order Traversal','二叉树的层序遍历','Medium','中等',
+'Read a binary tree one depth at a time. Return a separate list for each depth, keeping nodes in left-to-right order. The diagram uses letters as node values.',
+'逐层读取二叉树。每层返回一个独立列表，同一层从左到右排列。图中使用字母代表节点值。',
+'A · B C · D E F G','[[A], [B, C], [D, E, F, G]]',
+'B and C are one edge from A. Their children share the next row. The output must preserve the row breaks.',
+'B 和 C 距 A 一条边，它们的孩子在下一层。输出必须保留层与层之间的分隔。',
+'After B adds D and E, why does C still go next?','B 加入 D 和 E 后，为什么仍然先访问 C？',
+'C entered the queue earlier. Appending children at the back keeps them behind every remaining node of the current depth.',
+'C 先入队。新孩子放在队尾，排在本层所有尚未处理的节点之后。',
+'Draw a line at the end of each level','在每层末尾画一条线',
+'At the beginning of a level, the queue holds exactly that level. Record its length once. When the queue starts with B and C, process exactly two nodes. Even though D and E arrive while processing B, they belong to the next round.',
+'每层开始时，队列恰好包含这一层。先记录队列长度。如果队列起初是 B 和 C，这一轮就只处理两个节点。处理 B 时新加入的 D 和 E 要等到下一轮。',
+'Draining the whole queue inside a single level merges all rows. Track the starting width. Auxiliary space depends on the widest level w, excluding the returned lists.',
+'若在一层内把队列一直清空，所有层就混在了一起。固定本轮开始时的宽度。除返回结果外，辅助空间取决于最大层宽 w。',
+'O(n)','O(w)',
+`from collections import deque
+
+def levels(root):
+    q = deque([root]) if root else deque()
+    rows = []
+    while q:
+        row = []
+        for _ in range(len(q)):
+            node = q.popleft()
+            row.append(node.val)
+            if node.left: q.append(node.left)
+            if node.right: q.append(node.right)
+        rows.append(row)
+    return rows`,
+[4,11,12,13,9,9,9,14],[[107,'binary-tree-level-order-traversal-ii','What changes if the bottom row comes first?','从最底层开始输出会有什么变化？'],[199,'binary-tree-right-side-view','Keep just the last node at each depth.','每层只保留最后一个节点。']]],
+[198,'house-robber','House Robber','打家劫舍','Medium','中等',
+'Choose numbers from a row of nonnegative values. Two neighbouring positions cannot both be chosen. What is the greatest possible total?',
+'从一排非负数中选取若干个数，相邻位置不能同时选取。能得到的最大总和是多少？',
+'[2, 7, 9, 3, 1]','12',
+'Choose 2, 9 and 1. The lower row of the diagram stores the best total through each position, not the values you picked.',
+'选择 2、9 和 1。图中下排表示截至每个位置的最优总和，并非实际选择的数值。',
+'If you take 9, which earlier total may you add?','选取 9 时，可以加上之前的哪个最优总和？',
+'Skip the adjacent 7. The best total ending before that neighbour is 2. Taking 9 therefore gives 11.',
+'跳过相邻的 7。在它之前可获得的最优总和为 2，因此选择 9 可以得到 11。',
+'Define the state before the formula','先定义状态，再写公式',
+'Let best[i] mean the maximum using positions 0 through i. If you skip i, keep best[i−1]. If you take i, add its value to best[i−2]. Treat an empty prefix as zero. Every valid choice falls into one of those cases. You only need the two previous totals.',
+'令 best[i] 表示下标从 0 到 i 的范围内的最优总和。跳过 i 就保留 best[i−1]。选 i 就加上 best[i−2]。空前缀的总和为 0。所有合法方案都属于这两类，只需保存前两个状态。',
+'Choosing the largest number first fails on [4, 5, 4]. Taking 5 blocks both ends. Taking both 4s gives 8.',
+'在 [4, 5, 4] 中先选最大的 5 会排除两端，而选择两个 4 可以得到 8。',
+'O(n)','O(1)',
+`def rob(values):
+    older, best = 0, 0
+    for value in values:
+        take = older + value
+        skip = best
+        older, best = best, max(take, skip)
+    return best`,
+[6,6,6,6,7],[[213,'house-robber-ii','Now the first and last positions are neighbours.','首尾相邻时如何处理？'],[337,'house-robber-iii','What are the two choices at a tree node?','树中的每个节点有哪些选择？']]]
+]
+function problemBox(i){
+ const g=guide[i],t=j=>g[j+Number(zh)]
+ return '<div class="casebox"><div class="row"><span class="label">LeetCode '+g[0]+' · '+t(4)+'</span><a target="_blank" rel="noopener" href="https://leetcode.com/problems/'+g[1]+'/">'+T('Solve on LeetCode','前往力扣练习')+'</a></div><h2>'+t(2)+'</h2><p>'+t(6)+'</p><div class="io"><b>'+T('Input','输入')+'</b><span>'+g[8]+'</span><b>'+T('Output','输出')+'</b><span>'+g[9]+'</span></div><p>'+t(10)+'</p></div>'
+}
+function studyPage(){
+ const g=guide[u],t=j=>g[j+Number(zh)]
+ if(!u){$('binaryCase').innerHTML=problemBox(0);return}
+ $('case').innerHTML=problemBox(u)
+ $('reading').innerHTML='<section class="concept"><div class="label">'+T('Panda asks','熊猫提问')+'</div><h3>'+t(12)+'</h3><details><summary>'+T('Reveal the reasoning','展开思路')+'</summary><p>'+t(14)+'</p></details></section><h2>'+t(16)+'</h2><p>'+t(18)+'</p><div class="warning"><b>'+T('Watch out','易错点')+'</b><p>'+t(20)+'</p></div><h2>'+T('From the diagram to Python','从图解到 Python')+'</h2><p>'+T('Select a step to see the corresponding point in the animation. The highlighted line marks a key operation in that frame.','选择步骤，回看对应动画。高亮行表示这一帧中的关键操作。')+'</p><div class="editor"><div id="jumps"></div><pre id="snippet"></pre></div><p><b>'+T('Time','时间')+'</b> '+g[22]+' &nbsp; · &nbsp; <b>'+T('Extra space','额外空间')+'</b> '+g[23]+'</p><h2>'+T('Change one rule','换个条件试试')+'</h2>'+g[26].map(([n,path,a,b])=>'<div class="problem"><a target="_blank" rel="noopener" href="https://leetcode.com/problems/'+path+'/">LeetCode '+n+'</a><p>'+T(a,b)+'</p></div>').join('')+'<p><a href="#courses">'+T('Back to course contents','返回课程目录')+'</a></p>'
+ $('snippet').innerHTML=g[24].split('\n').map((l,j)=>'<div><i>'+String(j+1).padStart(2,'0')+'</i>'+l.replaceAll('<','&lt;')+'</div>').join('')
+ $('jumps').innerHTML=qs[u][2].map((_,j)=>'<button onclick="jump('+j+')">'+(j+1)+'</button>').join('')
+ syncGuide()
+}
+function jump(j){halt();f=j;paint();$('figure').scrollIntoView({block:'center'})}
+function syncGuide(){
+ if(!u||!$('snippet'))return
+ const g=guide[u]
+ $('snippet').querySelectorAll('div').forEach((el,j)=>el.classList.toggle('lit',g[25][f]===j+1))
+ $('jumps').querySelectorAll('button').forEach((el,j)=>el.setAttribute('aria-pressed',f===j))
+ $('frameInfo').textContent=T('Step ','步骤 ')+(f+1)+' / '+g[25].length
+ $('traceLine').textContent=g[24].split('\n')[g[25][f]-1].trim()
+}
 
 trace();lesson();route()</script></html>
