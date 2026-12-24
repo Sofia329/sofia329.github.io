@@ -49,9 +49,10 @@ button,.work input,#array,.seg,.seg button,.cell b,.sheet,.lab,.quiz,code{border
 @media(max-width:850px){.workbench{grid-template-columns:100%}.stage,.workbench .editor{padding:12px}.qrow{grid-template-columns:60px 1fr;font-size:16px}.qrow small{grid-column:2}.tile strong{font-size:clamp(13px,3.7vw,20px)}.transport button{font-size:13px;padding:9px}.filters,.shortcuts{gap:12px}.var{font-size:13px}.var span{min-width:24px;padding:4px}.task{font-size:17px}.tile{height:auto}.var strong{width:23%}#library{padding:22px 0}}
 #cue{min-height:68px}#pos{height:20px}.stage{align-self:start}.workbench{background:var(--shade)}.workbench .editor{align-self:stretch}
 @media(max-width:540px){.filters{display:grid;grid-template-columns:1fr auto}#find,#progress{grid-column:1/-1;max-width:100%;width:100%}}
+.mlinks,.mbar,.mcells,.mout{display:flex;flex-wrap:wrap;gap:10px;margin:15px 0}.mlinks{margin:20px 0 38px}.mlinks a{flex:1 1 215px;border:2px solid;padding:18px;box-shadow:inset 0 6px var(--mc);display:grid;gap:10px;font-size:16px}.mlinks a:hover,.mon,.mout b{background:var(--mc);color:#142a26}.mlinks a b,.mcells,.mtrail,.mout{font:700 15px monospace}.mbook p{font-size:18px;line-height:1.65;max-width:74ch;margin:12px 0}.mbook h2{font-size:clamp(22px,3vw,34px);margin:40px 0 15px}.mrule{border-left:7px solid var(--mc);padding:16px 20px;background:var(--shade);margin-top:24px}.mrule p{margin:6px 0}.mbar select{background:var(--paper);color:inherit;padding:10px;border:1px solid;font:15px monospace}.mbar button[aria-pressed=true],.mbad{background:#ffb697!important;color:#221817!important}.mcells{gap:4px}.mcells b,.mcells small{display:block;text-align:center}.mcells b,.mout b{min-width:35px;border:1px solid;padding:7px}.mcells small{margin-bottom:5px}.mtrail{margin:12px 0}.mbook .stage{align-self:stretch}#mnote{min-height:75px;line-height:1.5;margin-top:auto}#msource div{min-width:0;white-space:pre-wrap;overflow-wrap:anywhere}#msource{line-height:1.65}.mbook .transport{flex-wrap:wrap}.mbar button{font-size:15px}
 </style>
 <header><nav><a class="brand" href="#courses">[ AlgoPanda ]</a><a id="homeLink" href="#courses" data-t="Course index|课程目录"></a><div class="navlinks"><a href="#lab" data-t="Playground|互动演示"></a><a href="#proof" data-t="Deep dive|原理详解"></a><a href="#problems" data-t="Practice|关联练习"></a><a href="#test" data-t="Challenge|独立挑战"></a></div><div class="group"><button id="theme" aria-label="Toggle dark mode">☾</button><button id="lang">中文</button></div></nav></header>
-<main><div id="catalog"><div class="catalogIntro"><div class="art" role="img" aria-label="Panda" style="grid-column:2;grid-row:1"></div><div><div class="label" data-t="AlgoPanda / LeetCode 75|AlgoPanda / 力扣 75"></div><h1 data-t="Data structures &amp; algorithms|数据结构与算法"></h1><p data-t="75 core problems and 11 extra lessons. Pause each animation and predict what changes next.|75 道核心题与 11 道拓展题。暂停动画，预测下一步会发生什么。"></p></div></div><h2 data-t="Course contents|课程目录"></h2><div class="shortcuts"><a href="#topic-W" data-t="W / Greedy|W / 贪心算法"></a><a href="#topic-P" data-t="P / Backtracking|P / 回溯"></a><a href="#binary" data-t="O / Binary search|O / 二分查找"></a></div><div class="row filters"><input type="search" id="find" aria-label="Search"><select id="scope" aria-label="Filter"></select><span id="summary"></span><progress id="progress" max="75"></progress></div><div id="matches" hidden></div><div id="tiles"  class="directory"></div></div>
+<main><div id="catalog"><div class="catalogIntro"><div class="art" role="img" aria-label="Panda" style="grid-column:2;grid-row:1"></div><div><div class="label" data-t="AlgoPanda / LeetCode 75|AlgoPanda / 力扣 75"></div><h1 data-t="Data structures &amp; algorithms|数据结构与算法"></h1><p data-t="75 core problems and 11 extra lessons. Pause each animation and predict what changes next.|75 道核心题与 11 道拓展题。暂停动画，预测下一步会发生什么。"></p></div></div><div class="label" data-t="Guided labs · Find the mistake|互动实验 · 寻找错误"></div><div id="mhome" class="mlinks"></div><h2 data-t="Course contents|课程目录"></h2><div class="shortcuts"><a href="#topic-W" data-t="W / Greedy|W / 贪心算法"></a><a href="#topic-P" data-t="P / Backtracking|P / 回溯"></a><a href="#binary" data-t="O / Binary search|O / 二分查找"></a></div><div class="row filters"><input type="search" id="find" aria-label="Search"><select id="scope" aria-label="Filter"></select><span id="summary"></span><progress id="progress" max="75"></progress></div><div id="matches" hidden></div><div id="tiles"  class="directory"></div></div>
 <div id="sample" hidden><a href="#courses" data-t="All lessons|全部课程"></a><h1 id="sampleTitle"></h1><div id="case"></div><p id="prompt"></p><span id="frameInfo"></span><div id="figure"></div><code id="traceLine"></code><p id="sampleNote" aria-live="polite"></p><div class="row"><button id="backFrame" data-t="Back|上一步"></button><button id="runFrame" class="go"></button><button id="nextFrame" data-t="Step|下一步"></button></div><div id="reading"></div></div>
 <div id="chapter" hidden><a class="small" href="#courses" data-t="All lessons|全部课程"></a><div class="hero"><div><div class="label" data-t="Data structures &amp; algorithms   /   O|数据结构与算法   /   O"></div><h1 data-t="Binary search|二分查找"></h1><p data-t="When left equals right, is there one number left to check, or none? The answer depends on what your boundaries mean.|当 left 等于 right，区间里还剩一个数，还是已经空了？答案取决于你如何定义边界。"></p><a id="watch" href="#lab" data-t="Watch the search|观看动画"></a></div><div class="art" role="img" aria-label="Panda"></div></div>
 <div class="contents" id="contents"><a href="#lab" data-t="01  Playground|01  互动演示"></a><a href="#proof" data-t="02  Loop invariants|02  循环不变量"></a><a href="#problems" data-t="03  Practice set|03  关联练习"></a><a href="#test" data-t="04  Challenge|04  独立挑战"></a></div><div id="binaryCase"></div><section id="lab" class="lab">
@@ -485,7 +486,7 @@ function tiles(){
 function rowLink(x){return '<a class="qrow" href="'+goTo(x)+'"><b>'+(done.has(x.id)?'✓ ':'')+'#'+x.id+'</b><strong>'+titleOf(x)+'</strong><small>'+(x.extra?T('Extra','拓展'):'LC75')+' · '+levelOf(x)+'</small></a>'}
 function topic(j){
  let arr=members(j)
- return '<a class="return" href="#courses">'+T('Course index','课程目录')+'</a><h1>'+letters[j]+' / '+catName(j)+'</h1><p>'+T('Choose a worked example. Mark it complete when you can explain the key step.','选择一个动画例题。能独立解释关键步骤后再标记完成。')+'</p>'+arr.map(rowLink).join('')
+ return '<a class="return" href="#courses">'+T('Course index','课程目录')+'</a><h1>'+letters[j]+' / '+catName(j)+'</h1>'+([14,15,16].includes(j)?'<div class="mlinks">'+mentorLink(j-14,studioData()[j-14])+'</div>':'')+'<p>'+T('Choose a worked example. Mark it complete when you can explain the key step.','选择一个动画例题。能独立解释关键步骤后再标记完成。')+'</p>'+arr.map(rowLink).join('')
 }
 function mark(){
  if(!current)return
@@ -502,7 +503,7 @@ function actions(){
 }
 let lastGroup=-1
 
-function labRoute(){
+function labRoute(){if(mentorRoute(location.hash.slice(1)))return;
  const hash=location.hash.slice(1)
  let j=/^topic-[A-W]$/.test(hash)?letters.indexOf(hash.at(-1)):-1
  let x=byId[hash.slice(3)],isLab=hash.startsWith('lc-')&&x&&x.frames
@@ -609,6 +610,108 @@ function explainStep(x,v,old,code){
  if(x.id===62&&v.r!=null)return v.r+v.c===0?T('There is one way to start here.','起点只有一种到达方式。'):T('Arrive from above or the left. '+v.top+' + '+v.left+' = '+v.grid[v.r][v.c],'从上方或左方到达。'+v.top+' + '+v.left+' = '+v.grid[v.r][v.c])
  if(x.id===374)return v.feedback===0?T('Found it.','命中目标。'):v.feedback>0?T('Too low. Discard this midpoint and everything smaller.','猜小了。排除中点及所有更小的数。'):T('Too high. Discard this midpoint and everything larger.','猜大了。排除中点及所有更大的数。')
  return ''
+}
+
+const studios=['bounds','branches','states']
+let mentorClock,mentorStep=0,mentorMode=false,mentorCase=0,mentorKey=-1
+function studioData(){return [
+{letter:'O',title:T('Binary search','二分查找'),hook:T('Can you discard the middle?','中点可以直接丢掉吗？'),color:'#bff3dd',
+intro:T('Find the first position where x could be inserted in a sorted list, before any ties. Scanning from the left works, but one comparison can sometimes rule out half the list.','在有序数组中找到 x 的插入位置，相等时插到最左边。逐个扫描也可以，但一次比较有时就能排除一半。'),
+rule:T('Indices before L hold values below x. From R onward, every value is at least x. We read only from [L, R), yet the answer can be R, even when R equals the length.','L 左侧的值都小于 x，从 R 开始都大于等于 x。只读取 [L, R) 中的值，但答案可以是 R，甚至可以等于数组长度。'),
+cases:[[[1,3,5,5,9],5],[[2,4,6],5],[[1,2,3],8], [[],4]],
+code:['def lower_bound(a, x):','    L, R = 0, len(a)','    while L < R:','        m = (L + R) // 2','        if a[m] < x:','            L = m + 1','        else:','            R = m','    return L'],bug:[7,'            R = m - 1'],
+why:T('At the start both certified regions are empty. If a[m] is too small, sorted order rules out every index through m. Otherwise m could be first, so set R to m. Each step strictly shrinks R − L. When the two boundaries meet, every earlier value is too small and every later value, including the boundary if present, qualifies.','起初两侧已确定的区域都为空。若中点偏小，有序性保证可以排除直到 m 的全部下标。否则 m 可能是第一个符合要求的位置，因此令 R 等于 m。每步都缩短 R − L。两端相遇时，之前的值都偏小，从此处起的值都符合条件。'),
+trap:T('For [1, 3, 5, 5, 9] and x = 5, moving R to 1 would certify that 3 is at least 5. The wrong update can accidentally succeed when x is larger than everything.','当 x 为 5 时，若把 R 移到 1，就等于断言 3 至少是 5。当 x 大于所有值时，这个错误可能恰好不暴露。'),
+cost:'O(log(n + 1)) · O(1)',quiz:T('Which single comparison changes this into insertion after all ties?','要插入到所有相同值之后，只需要修改哪一个比较？'),options:['a[m] <= x','L <= R','a[m] > x'],answer:0,hint:T('Which side should already contain the equal values?','相等的元素应该归入哪一侧？'),reason:T('Equal values now belong on the left. Advance past them to find the first strictly larger value.','相等值现在归左侧。越过它们，找到第一个严格更大的值。'),links:[704,2300,875]},
+{letter:'P',title:T('Backtracking','回溯'),hook:T('What survives a return?','递归返回后，什么会留下？'),color:'#dfd1ff',
+intro:T('List every subset of distinct numbers. Each number has two possible decisions, take or skip. Follow one path to its end, then return to the fork and try the other choice.','列出互异数字的全部子集。每个数字都有选和不选两种决定。沿一条路径走到底，再回到分叉处尝试另一条路。'),
+rule:T('At entry to visit(i), path contains exactly the choices made among the first i items. The caller must get the same path back. Returning restores the call frame, but a shared list keeps its mutations.','进入 visit(i) 时，path 恰好记录前 i 个元素的选择。返回时必须还原路径。函数返回会恢复调用栈，但对共享列表的修改仍然存在。'),
+cases:[[[1,2]],[[1,2,3]],[[7]],[[]]],
+code:['def subsets(a):','    path, out = [], []','    def visit(i):','        if i == len(a):','            out.append(path.copy())','            return','        path.append(a[i])','        visit(i + 1)','        path.pop()','        visit(i + 1)','    visit(0)','    return out'],bug:[8,'        # path.pop()'],
+why:T('At each fork the two branches cover disjoint possibilities. Every subset has a unique sequence of decisions, so one leaf records it exactly once. Copying saves the leaf. Popping restores the parent. These operations protect different lists.','每个分叉的两种可能互斥。每个子集对应唯一的决策序列，因此只在一个叶节点记录一次。复制保存叶节点的答案，弹出恢复父节点的路径，两者作用不同。'),
+trap:T('Skip 2 after recording [1, 2]. If the path still contains 2, the next leaf repeats [1, 2] instead of recording [1]. Even with correct undo, saving path itself would leave every answer pointing to the same list.','记录 [1, 2] 后跳过 2。若路径里仍有 2，下个叶子会重复 [1, 2]，漏掉 [1]。即使撤销正确，直接保存 path 也会让所有答案引用同一列表。'),
+cost:'O(n · 2ⁿ) · O(n) + '+T('output','输出空间'),quiz:T('With three distinct items, how many leaves include the first one?','三个互异元素中，有多少个叶节点包含第一个元素？'),options:['2','4','8'],answer:1,hint:T('Fix the first decision. How many choices remain per item?','固定第一次选择，每个剩余元素还有几种选择？'),reason:T('Two independent decisions remain. Two times two gives four leaves.','还剩两个独立决定。二乘二等于四个叶节点。'),links:[78,46,39,51]},
+{letter:'Q',title:T('Dynamic programming','动态规划'),hook:T('What does one cell mean?','一格到底代表什么？'),color:'#ffe2a5',
+intro:T('Choose nonadjacent houses to maximise the total. Picking the biggest first can fail. In [4, 5, 4], the two outer houses together beat the middle one.','选择不相邻的房屋使总和最大。先选最大的可能失败。在 [4, 5, 4] 中，两端加起来超过中间一个。'),
+rule:T('D[i] is the best total from the first i houses. It may skip house i. Taking that house forces a gap, so combine its value with D[i−2]. Skipping it keeps D[i−1].','D[i] 是前 i 间房能获得的最大总额，可以不选第 i 间。选它就要隔开一间，所以加上 D[i−2]。跳过则保留 D[i−1]。'),
+cases:[[[4,5,4]],[[2,7,9,3,1]],[[8]],[[]]],
+code:['def rob(a):','    if not a: return 0','    D = [0, a[0]]','    for i in range(2, len(a) + 1):','        skip = D[i-1]','        take = D[i-2] + a[i-1]','        D.append(max(skip, take))','    return D[-1]'],bug:[5,'        take = D[i-1] + a[i-1]'],
+why:T('Any valid plan either takes the final house or skips it. In each case the remaining prefix must be optimal, or we could replace it with a better plan. Recursion asks for the same prefixes repeatedly. A table solves each once, from shortest to longest. Only two previous totals are ever needed, so two variables can replace the table.','合法方案要么选末间，要么跳过。每种情况的剩余前缀必须最优，否则可以换成更好的方案。递归会重复求相同前缀，表格从短到长只计算一次。只依赖前两个总额，所以可用两个变量替代表格。'),
+trap:T('D[i−1] might already use the adjacent house. Adding the current value can produce an impossible score. In [4, 5, 4] this happens as early as the second house.','D[i−1] 可能已经选择相邻房屋。再加上当前金额会得到无法实现的总额。在 [4, 5, 4] 中，第二间就会出现问题。'),
+cost:'O(n) · O(n)',quiz:T('If you must leave two houses between picks, which prefix can you reuse when taking house i ≥ 3?','如果两次选择之间必须空两间，选第 i 间时（i ≥ 3）可以使用哪个前缀？'),options:['D[i−1]','D[i−2]','D[i−3]'],answer:2,hint:T('Cross out both forbidden neighbours on the left.','划掉左边两间禁止选择的房屋。'),reason:T('Houses i−1 and i−2 are forbidden. The prefix ending at i−3 is safe.','不能选 i−1 和 i−2。到 i−3 为止的前缀安全。'),links:[198,746,1143,72]}]}
+function mentorFrames(k,input,bug){
+ const [a,x]=input,n=a.length,steps=[]
+ const add=(line,html,note,value)=>steps.push({line,html,note,value})
+ const cells=(vals,labels,active)=>'<div class="mcells">'+vals.map((v,i)=>'<div><small>'+labels(i)+'</small><b class="'+(active.includes(i)?'mon':'')+'">'+v+'</b></div>').join('')+'</div>'
+ if(k===0){
+ let l=0,r=n
+ const view=m=>cells([...a,'∅'],i=>[i===l?'L':'',i===r?'R':'',i===m?'m':''].filter(Boolean).join('·')||i,[m??l])
+ add(1,view(),T('R starts one past the last element. ∅ marks that insertion slot.','R 从末元素后一位开始。∅ 表示末尾插入点。'))
+ while(l<r){
+ let m=Math.floor((l+r)/2)
+ add(3,view(m),T('Compare index '+m+' with the target.','比较下标 '+m+' 处的值和目标。'))
+ if(a[m]<x){l=m+1;add(5,view(),T('Everything through '+m+' is too small.','直到 '+m+' 的值都太小。'))}
+ else{r=m-Number(bug);add(7,view(),bug?T('Moving past m assumes the previous value also qualifies. Can we prove that?','越过 m 意味着前一项也满足条件。能证明吗？'):T('Keep m as the possible insertion point.','保留 m 作为可能的插入点。'))}
+ }
+ add(8,view(),T('Returned index ','返回下标 ')+l,l)
+ }else if(k===1){
+ let path=[],out=[],route=[]
+ const view=()=>'<div class="mtrail">'+(route.join(' → ')||T('Start','起点'))+'</div><p>path &nbsp; ['+path.join(', ')+']</p><div class="mout">'+(out.map(b=>'<b>['+b+']</b>').join(' ')||'∅')+'</div>'
+ function visit(i){
+ if(i===n){out.push([...path]);add(4,view(),T('Save a copy at this leaf.','在叶节点保存一份副本。'));return}
+ path.push(a[i]);route.push('+'+a[i]);add(6,view(),T('Take ','选择 ')+a[i]);visit(i+1);route.pop()
+ if(!bug)path.pop()
+ add(8,view(),bug?T('The call ended, but the list was never restored.','调用结束，但列表没有恢复。'):T('Remove the last choice before the sibling branch.','进入兄弟分支前撤销最后的选择。'))
+ route.push('×'+a[i]);add(9,view(),T('Skip ','跳过 ')+a[i]);visit(i+1);route.pop()
+ }
+ add(1,view(),T('Start with an empty path.','从空路径开始。'));visit(0);add(11,view(),T('Distinct subsets saved','已保存的不同子集数量'),new Set(out.map(JSON.stringify)).size)
+ }else{
+ let D=[0]
+ const view=i=>'<small>'+T('House','房屋')+'</small>'+cells(a,j=>j+1,[i-1])+'<small>'+T('Best prefix total','前缀最优值')+'</small>'+cells([...D,...Array(n+1-D.length).fill('·')],j=>'D'+j,[i])
+ if(!n)add(0,view(0),T('No houses to choose from.','没有可选房屋。'));if(n){D.push(a[0]);add(2,view(1),T('Zero houses give 0. One gives its own value.','空前缀为 0。只有一间就取它的金额。'))}
+ for(let i=2;i<=n;i++){
+ const j=i-(bug?1:2),skip=D[i-1],take=D[j]+a[i-1]
+ add(4,view(i),T('Skip this house and keep ','跳过当前房屋，保留 ')+skip)
+ add(5,view(i),T('Take it with ','选它并加上 ')+'D['+j+'] = '+D[j]+'  →  '+D[j]+' + '+a[i-1]+' = '+take)
+ D.push(Math.max(skip,take));add(6,view(i),'max('+skip+', '+take+') = '+D[i])
+ }
+ add(n?7:1,view(n),T('Returned total','返回总额'),D.at(-1))
+ }return steps
+}
+function mentorStop(){clearInterval(mentorClock);mentorClock=null}
+function mentorLink(k,d){return '<a href="#'+studios[k]+'" style="--mc:'+d.color+'"><b>'+d.letter+' / '+d.title+'</b><span>'+d.hook+' ↗</span></a>'}
+function mentorPage(k){
+ const d=studioData()[k],input=d.cases[mentorCase],frames=mentorFrames(k,input,mentorMode),expected=mentorFrames(k,input,false).at(-1).value
+ const root=$('library');document.title=d.title+' · AlgoPanda'
+ root.style.setProperty('--mc',d.color)
+ root.innerHTML='<article class="mbook"><a class="return" href="#topic-'+d.letter+'">'+d.letter+' / '+d.title+'</a><h1>'+d.hook+'</h1><p>'+d.intro+'</p><div class="mrule"><b>'+T('What must stay true?','必须始终成立的条件')+'</b><p>'+d.rule+'</p></div><h2>01 / '+T('Test the idea','验证想法')+'</h2><div class="mbar"><select aria-label="Input" id="mcase">'+d.cases.map(([a,x],i)=>'<option value="'+i+'">['+a.join(', ')+']'+(x===undefined?'':'   x = '+x)+'</option>').join('')+'</select><button id="mbug" aria-pressed="'+mentorMode+'">'+(mentorMode?T('Repair the code','修复代码'):T('Introduce a bug','引入错误'))+'</button></div><div class="workbench"><div class="stage"><b id="mcount"></b><div id="mscene"></div><div aria-live="polite" id="mnote"></div><div class="row transport"><button class="go" id="mplay"></button><button id="mprev">'+T('Back','后退')+'</button><button id="mnext">'+T('Step','前进')+'</button><button id="mend">'+T('Result','结果')+'</button></div></div><div class="editor"><b class="label">Python · '+(mentorMode?T('Faulty version','错误版本'):T('Reference','参考解法'))+'</b><pre id="msource">'+d.code.map((v,i)=>'<div class="'+(mentorMode&&i===d.bug[0]?'mbad':'')+'">'+escapeText(mentorMode&&i===d.bug[0]?d.bug[1]:v)+'</div>').join('')+'</pre></div></div><h2>02 / '+T('Why it works','正确性')+'</h2><p>'+d.why+'</p><b>'+T('Time · space','时间 · 空间')+' &nbsp; '+d.cost+'</b><details class="lastState"><summary>'+T('Explain the counterexample','解释反例')+'</summary><p>'+d.trap+'</p></details><h2>03 / '+T('Change one rule','改变一条规则')+'</h2><p>'+d.quiz+'</p><div class="mbar" id="mchoices">'+d.options.map(v=>'<button>'+escapeText(v)+'</button>').join('')+'</div><p aria-live="polite" id="manswer"></p><h2>04 / '+T('Try a related problem','迁移练习')+'</h2>'+d.links.map(id=>rowLink(byId[id])).join('')+'<div class="mlinks">'+studioData().map((a,j)=>j===k?'':mentorLink(j,a)).join('')+'</div></article>'
+ $('mcase').value=mentorCase
+ function draw(){
+ let s=frames[mentorStep],end=mentorStep===frames.length-1
+ if(end)mentorStop()
+ $('mcount').textContent=(mentorStep+1)+' / '+frames.length
+ $('mscene').innerHTML=s.html
+ $('mnote').textContent=s.note+(end?'  '+s.value+' · '+(s.value!==expected?T('Expected ','正确值 ')+expected:mentorMode?T('Matches by chance. Try the first input.','恰好相同。试试第一组输入。'):T('Correct','正确')):'')
+ $('msource').querySelectorAll('div').forEach((el,i)=>el.classList.toggle('lit',i===s.line))
+ $('mprev').disabled=!mentorStep;$('mnext').disabled=$('mend').disabled=end
+ $('mplay').textContent=mentorClock?T('Pause','暂停'):end?T('Replay','重播'):T('Play','播放')
+ }
+ const reset=()=>{mentorStop();mentorStep=0;mentorPage(k)}
+ $('mcase').onchange=e=>{mentorCase=+e.target.value;reset()}
+ $('mbug').onclick=()=>{mentorMode=!mentorMode;reset()}
+ $('mplay').onclick=()=>{if(mentorClock)mentorStop();else{if(mentorStep===frames.length-1)mentorStep=0;if(frames.length>1)mentorClock=setInterval(()=>{mentorStep++;draw()},1500)}draw()}
+ ;['mprev','mnext','mend'].forEach((id,i)=>$(id).onclick=()=>{mentorStop();mentorStep=i===2?frames.length-1:mentorStep+(i?1:-1);draw()})
+ $('mchoices').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{$('manswer').textContent=i===d.answer?'✓ '+d.reason:T('Panda hint · ','熊猫提示 · ')+d.hint})
+ draw()
+}
+function mentorRoute(hash){
+ mentorStop()
+ const k=studios.indexOf(hash)
+ if(k!==mentorKey){mentorKey=k;mentorStep=mentorCase=0;mentorMode=false}
+ $('mhome').innerHTML=studioData().map((d,i)=>mentorLink(i,d)).join('')
+ if(k<0)return false
+ for(let id of ['catalog','sample','chapter','actions'])$(id).hidden=true
+ current=null;lastGroup=-1;document.body.classList.remove('inLesson');$('library').hidden=false;mentorPage(k);return true
 }
 
 $('find').oninput=tiles;$('scope').onchange=e=>{filter=e.target.value;tiles()};trace();lesson();route()</script></html>
