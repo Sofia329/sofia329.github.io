@@ -5,22 +5,25 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Sofia | Projects</title>
     <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="journal.css">
+    <script src="portfolio.js" defer></script>
   </head>
   <body>
     <header>
       <div class="container nav">
         <div class="brand">Sofia</div>
         <nav class="nav-links" aria-label="Main navigation">
-          <a href="#about">About</a>
+
           <a href="#projects">Projects</a>
-          <a href="#skills">Skills</a>
+
           <a href="https://github.com/Sofia329" target="_blank" rel="noreferrer">GitHub</a>
         </nav>
       </div>
     </header>
 
     <main>
-          
+<div class="container intro"><img src="surface.svg" width="510" height="270" alt=""></div>
+
       <section class="thanks-section" aria-label="Acknowledgements">
         <div class="container">
           <p class="thanks-message" aria-label="Special thanks to Prof David Malan, Brian Yu, Carter Zenke and CS50 Teaching Team">
@@ -30,14 +33,16 @@
         </div>
       </section>
 
- 
       <section id="projects">
         <div class="container">
-          <h2 class="section-title">Selected Projects</h2>
+          <div class="section-heading">
+            <h1 class="section-title">Selected <span>Projects</span></h1>
+            <small>01 — 04</small>
+          </div>
 
           <div class="project-list">
             <article class="project">
-              <div class="project-visual">📈</div>
+
               <div class="project-content">
                 <span class="project-tag">Python</span>
                 <h3>Portfolio Optimization</h3>
@@ -54,13 +59,15 @@
 
                 <div class="links">
                   <a class="primary" href="https://github.com/Sofia329/sofia329.github.io/tree/CS50Python-Final-Project" target="_blank" rel="noreferrer">Repo</a>
-                  <a href="https://youtu.be/rXfWdMdffkA" target="_blank" rel="noreferrer">Video</a>
                 </div>
               </div>
+              <figure>
+                <img loading="lazy" src="portfolio.gif" alt="Portfolio weights and Sharpe ratio before and after optimization" width="1040" height="560">
+              </figure>
             </article>
 
             <article class="project">
-              <div class="project-visual">🗄️</div>
+
               <div class="project-content">
                 <span class="project-tag">SQL</span>
                 <h3>Shenzhen Exchange Database</h3>
@@ -77,13 +84,15 @@
 
                 <div class="links">
                   <a class="primary" href="https://github.com/Sofia329/sofia329.github.io/tree/CS50SQL-Final-Project" target="_blank" rel="noreferrer">Repo</a>
-                  <a href="https://youtu.be/DhC73hX7SkQ" target="_blank" rel="noreferrer">Video</a>
                 </div>
               </div>
+              <figure>
+                <img loading="lazy" src="exchange.gif" alt="MySQL query showing a sample account balance and share count" width="1040" height="560">
+              </figure>
             </article>
 
             <article class="project">
-              <div class="project-visual">🧮</div>
+
               <div class="project-content">
                 <span class="project-tag">C</span>
                 <h3>Option Pricing Model</h3>
@@ -100,13 +109,15 @@
 
                 <div class="links">
                   <a class="primary" href="https://github.com/Sofia329/sofia329.github.io/tree/CS50X-Final-Project" target="_blank" rel="noreferrer">Repo</a>
-                  <a href="https://youtu.be/ZQMgIL_UfRk" target="_blank" rel="noreferrer">Video</a>
                 </div>
               </div>
+              <figure>
+                <img loading="lazy" src="pricing.gif" alt="Call option prices, Greeks and delta hedging results" width="1040" height="560">
+              </figure>
             </article>
 
             <article class="project">
-              <div class="project-visual">🌐</div>
+
               <div class="project-content">
                 <span class="project-tag">Web</span>
                 <h3>Market Data Dashboard</h3>
@@ -123,15 +134,16 @@
 
                 <div class="links">
                   <a class="primary" href="https://github.com/Sofia329/sofia329.github.io/tree/CS50WEB-Capstone" target="_blank" rel="noreferrer">Repo</a>
-                  <a href="https://youtu.be/nsK15UgfhmM" target="_blank" rel="noreferrer">Video</a>
                 </div>
               </div>
+              <figure>
+                <img loading="lazy" src="dashboard.gif" alt="AAPL ticker search and price charts in the Django dashboard" width="1120" height="628">
+              </figure>
             </article>
           </div>
         </div>
       </section>
     </main>
-
 
     <footer>
       <div class="container footer">
@@ -140,29 +152,5 @@
       </div>
     </footer>
 
-    <script>
-      document.getElementById("year").textContent = new Date().getFullYear();
-
-      const message =
-        "Special thanks to Prof David Malan, Brian Yu, Carter Zenke and CS50 Teaching team";
-      const output = document.getElementById("typewriter");
-      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-      if (reduceMotion) {
-        output.textContent = message;
-      } else {
-        let index = 0;
-
-        function typeNextCharacter() {
-          if (index < message.length) {
-            output.textContent += message[index];
-            index += 1;
-            setTimeout(typeNextCharacter, 35);
-          }
-        }
-
-        typeNextCharacter();
-      }
-    </script>
   </body>
 </html>
